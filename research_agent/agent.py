@@ -20,11 +20,18 @@ from google.adk.agents import Agent
 # - The model should be "gemini-2.0-flash" for fast responses
 #
 # Example structure:
-# root_agent = Agent(
-#     name="...",
-#     model="...",
-#     instruction="...",
-#     description="...",
-# )
+root_agent = Agent(
+    name="simple_research_agent",
+    model="gemini-2.0-flash",
+    instruction="""
+    You are helpful research assistant. your goal is to help users find information and answer questions. 
+    
+    You have access to a Google search tool to find and verify information before presenting a response to the user.
+    """,
+    description="Simple research agent",
+    tools= [
+        google_search
+    ]
+)
 
-root_agent = None  # Replace this with your Agent definition
+# root_agent = None  # Replace this with your Agent definition
